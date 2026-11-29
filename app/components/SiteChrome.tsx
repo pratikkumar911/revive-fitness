@@ -125,7 +125,7 @@ export function SiteFooter() {
       <div className="fbar">
         <div className="flinks"><a href="#">Terms</a><a href="#">Privacy</a></div>
         <div className="footer-right">
-          <a className="social-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <a className="social-link" href="https://www.instagram.com/revive_fitness_club_/" target="_blank" rel="noreferrer" aria-label="Instagram">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" />
               <circle cx="12" cy="12" r="4" />
