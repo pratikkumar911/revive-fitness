@@ -34,10 +34,8 @@ export const TIERS = [
 ] as const;
 
 export const EVENTS = [
-  ["Oct 2026","HYROX Race Day","Teams and solo athletes ran our in-house course: sleds, rowing, wall balls and a loud crowd.","120 athletes","e0"],
-  ["Aug 2026","30-Day Challenge Finale","Thirty days of coached training and weekly check-ins, ending with a finale night and prizes.","85 members","e1"],
-  ["Jun 2026","Charity Lift-a-thon","Members lifted for a cause. Every rep counted toward a local charity drive.","60 lifters","e2"],
-  ["Mar 2026","Open Day","Tours, body scans and plenty of questions answered for everyone in the neighbourhood.","300 visitors","e3"],
+  ["Dec 2026","Fun Friday","A relaxed end-of-week session with group workouts, games and a few surprises. Bring your energy and train with the crew.","All members","e4"],
+  ["Jan 2027","CPR Training","A practical emergency-response session covering CPR basics and how to react confidently in a medical emergency.","Limited seats","e5"],
 ] as const;
 
 export const GALLERY = [

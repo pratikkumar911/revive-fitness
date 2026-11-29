@@ -95,6 +95,15 @@ export function WelcomeDialog({
           <button className="skip" type="button" onClick={onEnter}>Just browse</button>
         </div>
       </div>
+      <div className="liquid-intro" aria-hidden="true">
+        <div className="brand-lockup">
+          <span className="brand-word brand-left">REV</span>
+          <svg className="brand-bolt" viewBox="0 0 40 100" fill="none">
+            <path d="M25 2 4 54h14l-5 44 24-61H23z" />
+          </svg>
+          <span className="brand-word brand-right">VE</span>
+        </div>
+      </div>
     </div>
   );
 }

@@ -60,8 +60,12 @@ export default function ReviveSite() {
 
   useEffect(() => {
     if (welcomeStage !== "entering") return;
-    const frame = window.requestAnimationFrame(() => setWelcomeStage("open"));
-    return () => window.cancelAnimationFrame(frame);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setWelcomeStage("open");
+      return;
+    }
+    const timer = window.setTimeout(() => setWelcomeStage("open"), 2300);
+    return () => window.clearTimeout(timer);
   }, [welcomeStage]);
 
   useEffect(() => {

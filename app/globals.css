@@ -215,7 +215,84 @@ section {
 }
 
 .welcome.entering {
-  transform: translateY(-100%);
+  transform: none;
+}
+
+.liquid-intro {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--strong-bg);
+}
+
+.welcome.entering .welcome-in {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.welcome.entering .liquid-intro {
+  display: grid;
+}
+
+.brand-lockup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: .035em;
+  font-size: clamp(54px, 12vw, 108px);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.brand-word {
+  color: var(--strong-text);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 1em;
+  font-weight: 850;
+  letter-spacing: -.075em;
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 0 22px var(--hero-glow);
+}
+
+.brand-left {
+  transform: translateX(1.1em);
+  animation: brand-from-left .55s 1.12s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.brand-right {
+  transform: translateX(-1.1em);
+  animation: brand-from-right .55s 1.12s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.brand-bolt {
+  width: .46em;
+  height: 1.15em;
+  flex: none;
+  fill: var(--signal);
+  filter: drop-shadow(0 0 10px var(--hero-glow));
+  transform: scale(.2) rotate(-8deg);
+  opacity: 0;
+  animation: brand-bolt-form .45s .78s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+@keyframes brand-from-left {
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes brand-from-right {
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes brand-bolt-form {
+  0% { transform: scale(.2) rotate(-8deg); opacity: 0; }
+  75% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
 }
 
 .welcome-in {
@@ -226,6 +303,7 @@ section {
   flex-direction: column;
   justify-content: center;
   gap: 28px;
+  transition: opacity .55s ease;
 }
 
 .welcome .logo {
@@ -811,6 +889,18 @@ section {
 .ev.e3 {
   background: var(--card-tertiary);
   color: var(--card-tertiary-text);
+  border: 1px solid var(--line);
+}
+
+.ev.e4 {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.ev.e5 {
+  background: var(--strong-bg);
+  color: var(--strong-text);
   border: 1px solid var(--line);
 }
 
