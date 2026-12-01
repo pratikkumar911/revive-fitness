@@ -2,11 +2,11 @@
 
 import { FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
+  ActivitiesSection,
   CoachesSection,
   ContactSection,
   EventsSection,
   MembershipSection,
-  PlanSection,
   ProgramsSection,
   ReviewsSection,
   StatsSection,
@@ -14,7 +14,7 @@ import {
 import GallerySection from "./GallerySection";
 import HeroSection from "./HeroSection";
 import { SiteFooter, SiteHeader, WelcomeDialog, type ThemeMode } from "./SiteChrome";
-import { GALLERY_END_GAP, GOALS, TRAINING, type GoalId } from "./site-data";
+import { ACTIVITIES, GALLERY_END_GAP, GOALS, TRAINING, type GoalId } from "./site-data";
 import TrainingSection from "./TrainingSection";
 
 const THEME_CHANGED_EVENT = "revive-theme-change";
@@ -42,9 +42,11 @@ export default function ReviveSite() {
   const [goalId, setGoalId] = useState<GoalId | null>(null);
   const [level, setLevel] = useState<number | null>(null);
   const [activeTraining, setActiveTraining] = useState(0);
+  const [activeActivity, setActiveActivity] = useState(0);
   const [status, setStatus] = useState("");
   const trainingRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLElement>(null);
+  const activitiesRef = useRef<HTMLElement>(null);
   const trainingProgressRef = useRef<HTMLElement>(null);
   const galleryTrackRef = useRef<HTMLDivElement>(null);
   const galleryProgressRef = useRef<HTMLElement>(null);
@@ -94,6 +96,13 @@ export default function ReviveSite() {
         track.style.transform = `translate3d(${-progress * maxOffset}px, 0, 0)`;
         galleryProgress.style.transform = `scaleX(${progress})`;
       }
+
+      const activities = activitiesRef.current;
+      if (activities) {
+        const span = Math.max(1, activities.offsetHeight - window.innerHeight);
+        const progress = Math.min(0.999, Math.max(0, -activities.getBoundingClientRect().top / span));
+        setActiveActivity(Math.min(ACTIVITIES.length - 1, Math.floor(progress * ACTIVITIES.length)));
+      }
     };
 
     const scheduleUpdate = () => {
@@ -141,8 +150,6 @@ export default function ReviveSite() {
   }, []);
 
   const goal = GOALS.find((item) => item.id === goalId) ?? null;
-  const plan = goal ?? GOALS[2];
-  const levelNote = level === 0 ? " Starts gentle, since you’re new." : level === 2 ? " Skips the basics, since you already train." : "";
 
   function openWelcome() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -218,7 +225,7 @@ export default function ReviveSite() {
           galleryTrackRef={galleryTrackRef}
           galleryProgressRef={galleryProgressRef}
         />
-        <PlanSection plan={plan} levelNote={levelNote} />
+        <ActivitiesSection activeActivity={activeActivity} activitiesRef={activitiesRef} />
         <ProgramsSection goalId={goalId} />
         <EventsSection />
         <ReviewsSection />

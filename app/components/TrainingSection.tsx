@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import Image from "next/image";
 import { TRAINING } from "./site-data";
 
 type TrainingSectionProps = {
@@ -31,6 +32,14 @@ export default function TrainingSection({
         <div className="training-panels">
           {TRAINING.map((item, index) => (
             <div key={item.name} className={`fpanel ${item.panel} ${activeTraining === index ? "on" : ""}`} aria-hidden={activeTraining !== index}>
+              <Image
+                className="fpanel-image"
+                src={item.image}
+                alt={item.imageAlt}
+                fill
+                sizes="(max-width: 760px) 100vw, 58vw"
+                priority={index === 0}
+              />
               <h3>{item.title}</h3><p>{item.text}</p><ul>{item.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
             </div>
           ))}

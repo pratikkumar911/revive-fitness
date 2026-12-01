@@ -15,7 +15,7 @@ export default function GallerySection({ galleryRef, galleryTrackRef, galleryPro
         <div className="gallery-track" ref={galleryTrackRef}>
           {GALLERY.map(([caption, size, image, alt]) => (
             <figure className={`gallery-card ${size}`} key={caption}>
-              <img className="gallery-image" src={image} alt={alt} />
+              <img className="gallery-image" src={image.src} alt={alt} />
               <figcaption>{caption}</figcaption>
             </figure>
           ))}
