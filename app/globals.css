@@ -1317,15 +1317,6 @@ section {
   font-size: 14px;
 }
 
-.query-email {
-  display: inline-block;
-  margin: 0 0 18px;
-  color: var(--signal);
-  font-size: 14px;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
-
 .location-link {
   position: absolute;
   right: 14px;

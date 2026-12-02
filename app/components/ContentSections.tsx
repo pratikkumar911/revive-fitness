@@ -14,14 +14,14 @@ export function StatsSection() {
               <circle cx="9" cy="7" r="4" />
               <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
-            <b>200+</b><span>ACTIVE MEMBERS</span>
+            <b>300+</b><span>ACTIVE MEMBERS</span>
           </div>
           <div>
             <svg className="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <circle cx="12" cy="8" r="4" />
               <path d="M5 21a7 7 0 0 1 14 0M9 21l3-4 3 4" />
             </svg>
-            <b>3+</b><span>COACHES</span>
+            <b>4+</b><span>COACHES</span>
           </div>
           <div>
             <svg className="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -201,9 +201,6 @@ export function ContactSection({ status, onSubmit }: { status: string; onSubmit:
           <div className="query-section">
             <h3>Ask any query</h3>
             <p>Questions about membership, classes or training?</p>
-            <a className="query-email" href="mailto:revivefitnessclubjrg@gmail.com">
-              revivefitnessclubjrg@gmail.com
-            </a>
             <form onSubmit={onSubmit}>
               <input name="name" placeholder="Your name" aria-label="Your name" required />
               <input name="phone" placeholder="Phone or email" aria-label="Phone or email" required />
@@ -220,18 +217,6 @@ export function ContactSection({ status, onSubmit }: { status: string; onSubmit:
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
-            <a
-              className="location-link"
-              href="https://maps.app.goo.gl/n9Qz8grsJJ6BsuUV6"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-                <circle cx="12" cy="10" r="2.5" />
-              </svg>
-              Open gym location in Maps
-            </a>
           </div>
         </div>
       </div>
