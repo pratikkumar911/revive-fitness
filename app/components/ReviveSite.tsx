@@ -182,7 +182,16 @@ export default function ReviveSite() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    setStatus(`Thanks ${data.get("name")}. We’ll get in touch to help you pick a plan.`);
+    const name = String(data.get("name") ?? "").trim();
+    const phoneOrEmail = String(data.get("phone") ?? "").trim();
+    const query = String(data.get("query") ?? "").trim();
+    const subject = encodeURIComponent(`Website query from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nPhone or email: ${phoneOrEmail}\n\nQuery:\n${query}`,
+    );
+
+    setStatus(`Thanks ${name}. Your email app is opening with the query ready to send.`);
+    window.location.href = `mailto:revivefitnessclubjrg@gmail.com?subject=${subject}&body=${body}`;
     event.currentTarget.reset();
   }
 

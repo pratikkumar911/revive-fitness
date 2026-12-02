@@ -201,6 +201,9 @@ export function ContactSection({ status, onSubmit }: { status: string; onSubmit:
           <div className="query-section">
             <h3>Ask any query</h3>
             <p>Questions about membership, classes or training?</p>
+            <a className="query-email" href="mailto:revivefitnessclubjrg@gmail.com">
+              revivefitnessclubjrg@gmail.com
+            </a>
             <form onSubmit={onSubmit}>
               <input name="name" placeholder="Your name" aria-label="Your name" required />
               <input name="phone" placeholder="Phone or email" aria-label="Phone or email" required />

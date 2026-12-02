@@ -12,7 +12,7 @@ export default function GallerySection({ galleryRef, galleryTrackRef, galleryPro
   return (
     <section className="gallery" id="gallery" aria-label="Gallery" ref={galleryRef}>
       <div className="gallery-sticky">
-        <div className="gallery-head"><h2>Inside Revive</h2><p>Keep scrolling to walk the floor. Photos and clips are placeholders for now.</p></div>
+        <div className="gallery-head"><h2>Inside Revive</h2></div>
         <div className="gallery-track" ref={galleryTrackRef}>
           {GALLERY.map(([size, image, alt]) => (
             <figure className={`gallery-card ${size}`} key={alt}>
