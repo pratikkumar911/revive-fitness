@@ -38,7 +38,6 @@
   --gallery-pattern-two: #2e3338;
   --gallery-pattern-three: #1b1e21;
   --gallery-pattern-four: #3a4046;
-  --grid-line: rgba(236, 238, 240, .05);
   --nav-offset: 62px;
   color-scheme: dark;
 }
@@ -81,7 +80,6 @@
   --gallery-pattern-two: #e9ede5;
   --gallery-pattern-three: #d3dbcf;
   --gallery-pattern-four: #cbd3c4;
-  --grid-line: rgba(32, 36, 29, .06);
   color-scheme: light;
 }
 
@@ -1814,15 +1812,6 @@ section {
 .bgfx {
   z-index: 0;
   overflow: hidden;
-}
-
-.bgfx::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 10%, transparent 100%);
 }
 
 .bgfx i {
