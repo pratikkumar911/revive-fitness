@@ -5,7 +5,7 @@ export default function HeroSection({ goal }: { goal: Goal | null }) {
     <section className="hero">
       <div className="wrap">
         <div className="hero-copy">
-          <h1>{goal?.heading ?? "Train like it matters."}</h1>
+          <h1>Revive Fitness: {goal?.heading ?? "Train like it matters."}</h1>
           <p>{goal?.sub ?? "Open floor, real coaching, no gimmicks."}</p>
           <div className="hero-row">
             <a className="btn" href="#join">See membership plans</a>

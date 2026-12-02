@@ -1,18 +1,19 @@
 import cableLegTraining from "../../assets/cable-leg-training.webp";
 import cardioDeck from "../../assets/cardio-deck.webp";
-import cardioSession from "../../assets/cardio_session.png";
-import deadlift from "../../assets/deadlift.png";
+import cardioSession from "../../assets/cardio_session.webp";
+import deadlift from "../../assets/deadlift.webp";
 import dumbbellBenchRows from "../../assets/dumbbell-bench-rows.webp";
 import dumbbellWeightZone from "../../assets/dumbbell-weight-zone.webp";
 import functionalTrainingZone from "../../assets/functional-training-zone.webp";
 import gymEntryStrengthArea from "../../assets/gym-entry-strength-area.webp";
-import hyrox from "../../assets/hyrox.png";
+import hyrox from "../../assets/hyrox.webp";
 import hyroxSledZone from "../../assets/hyrox-sled-zone.webp";
 import plateLoadedMachineZone from "../../assets/plate-loaded-machine-zone.webp";
+import skiErg from "../../assets/skireg.webp";
 import strengthTrainingArea from "../../assets/strength-training-area.webp";
-import yogaSession from "../../assets/yoga.png";
-import zumbaSession from "../../assets/zumba.png";
-import boxing from '../../assets/boxing.png'
+import yogaSession from "../../assets/yoga.webp";
+import zumbaSession from "../../assets/zumba.webp";
+import boxing from "../../assets/boxing.webp";
 
 export const GOALS = [
   { id: "muscle", name: "Build muscle", detail: "Add size and strength", heading: "Get stronger every week.", sub: "Heavy racks, progressive programs and coaches who track your lifts.", tier: 1 },
@@ -81,6 +82,7 @@ export const GALLERY = [
   ["Main floor", "s1", strengthTrainingArea, "Strength training area"],
   ["Squat racks in action", "s2", dumbbellWeightZone, "Dumbbell and weight training zone"],
   ["Cardio deck", "s3", cardioDeck, "Cardio machines by the windows"],
+  ["SkiErg training", "s2", skiErg, "SkiErg machine in the cardio training area"],
   ["Sled lane", "s2", hyroxSledZone, "HYROX sled training zone"],
   ["Saturday morning crowd", "s1", gymEntryStrengthArea, "Gym entry and strength area"],
   ["Mobility zone", "s3", functionalTrainingZone, "Functional and mobility training zone"],

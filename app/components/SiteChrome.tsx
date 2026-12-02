@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Logo from "./Logo";
 import { GOALS, LEVELS, type GoalId } from "./site-data";
 
@@ -75,7 +76,7 @@ export function WelcomeDialog({
           <Logo />
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
-        <h1>What are you here to do?</h1>
+        <h2>What are you here to do?</h2>
         <p className="q">Pick one. We’ll build the site around it.</p>
         <div className="goals">
           {GOALS.map((item) => (
@@ -116,11 +117,44 @@ type SiteHeaderProps = {
 };
 
 export function SiteHeader({ goalName, theme, onToggleTheme, onChangeGoal }: SiteHeaderProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <header className="nav">
       <Logo />
-      <nav aria-label="Main navigation">
-        <a href="#train">What we train</a><a href="#gallery">Gallery</a><a href="#ways">Programs</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="#join">Membership</a>
+      <button
+        className="mobile-menu-toggle"
+        type="button"
+        aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={mobileMenuOpen}
+        aria-controls="main-navigation"
+        onClick={() => setMobileMenuOpen((open) => !open)}
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          {mobileMenuOpen ? <path d="m6 6 12 12M18 6 6 18" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
+        </svg>
+      </button>
+      {mobileMenuOpen && (
+        <button
+          className="mobile-menu-backdrop"
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+      <nav id="main-navigation" className={mobileMenuOpen ? "mobile-menu-open" : ""} aria-label="Main navigation">
+        <a href="#train" onClick={() => setMobileMenuOpen(false)}>What we train</a>
+        <a href="#gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</a>
+        <a href="#ways" onClick={() => setMobileMenuOpen(false)}>Programs</a>
+        <a href="#events" onClick={() => setMobileMenuOpen(false)}>Events</a>
+        <a href="#reviews" onClick={() => setMobileMenuOpen(false)}>Reviews</a>
+        <a href="#join" onClick={() => setMobileMenuOpen(false)}>Membership</a>
+        <button className="chip mobile-goal" type="button" onClick={() => {
+          setMobileMenuOpen(false);
+          onChangeGoal();
+        }}>
+          Goal: {goalName} · change
+        </button>
       </nav>
       <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       <button className="chip" type="button" aria-label="Change your goal" onClick={onChangeGoal}>Goal: {goalName} · change</button>

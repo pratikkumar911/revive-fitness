@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import Image from "next/image";
 import { GALLERY } from "./site-data";
 
 type GallerySectionProps = {
@@ -15,7 +16,13 @@ export default function GallerySection({ galleryRef, galleryTrackRef, galleryPro
         <div className="gallery-track" ref={galleryTrackRef}>
           {GALLERY.map(([caption, size, image, alt]) => (
             <figure className={`gallery-card ${size}`} key={caption}>
-              <img className="gallery-image" src={image.src} alt={alt} />
+              <Image
+                className="gallery-image"
+                src={image}
+                alt={alt}
+                fill
+                sizes="(max-width: 760px) 68vw, 560px"
+              />
               <figcaption>{caption}</figcaption>
             </figure>
           ))}
