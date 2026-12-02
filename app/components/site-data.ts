@@ -79,16 +79,16 @@ export const EVENTS = [
 ] as const;
 
 export const GALLERY = [
-  ["Main floor", "s1", strengthTrainingArea, "Strength training area"],
-  ["Squat racks in action", "s2", dumbbellWeightZone, "Dumbbell and weight training zone"],
-  ["Cardio deck", "s3", cardioDeck, "Cardio machines by the windows"],
-  ["SkiErg training", "s2", skiErg, "SkiErg machine in the cardio training area"],
-  ["Sled lane", "s2", hyroxSledZone, "HYROX sled training zone"],
-  ["Saturday morning crowd", "s1", gymEntryStrengthArea, "Gym entry and strength area"],
-  ["Mobility zone", "s3", functionalTrainingZone, "Functional and mobility training zone"],
-  ["Free weights", "s2", dumbbellBenchRows, "Dumbbell bench and free-weight area"],
-  ["Coaching a lift", "s3", cableLegTraining, "Cable and leg-training machines"],
-  ["Event night", "s1", plateLoadedMachineZone, "Plate-loaded strength machines"],
+  ["s1", strengthTrainingArea, "Strength training area"],
+  ["s2", dumbbellWeightZone, "Dumbbell and weight training zone"],
+  ["s3", cardioDeck, "Cardio machines by the windows"],
+  ["s2", skiErg, "SkiErg machine in the cardio training area"],
+  ["s2", hyroxSledZone, "HYROX sled training zone"],
+  ["s1", gymEntryStrengthArea, "Gym entry and strength area"],
+  ["s3", functionalTrainingZone, "Functional and mobility training zone"],
+  ["s2", dumbbellBenchRows, "Dumbbell bench and free-weight area"],
+  ["s3", cableLegTraining, "Cable and leg-training machines"],
+  ["s1", plateLoadedMachineZone, "Plate-loaded strength machines"],
 ] as const;
 
 export const GALLERY_END_GAP = 96;

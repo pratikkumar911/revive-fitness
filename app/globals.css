@@ -200,7 +200,7 @@ section {
 .welcome {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 60;
   overflow-y: auto;
   background: radial-gradient(ellipse at 85% 0%, var(--welcome-top) 0, var(--strong-bg) 62%);
   color: var(--strong-text);
@@ -1470,6 +1470,80 @@ section {
     padding: 64px 20px;
   }
 
+  .welcome {
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  }
+
+  .welcome-in {
+    width: 100%;
+    gap: clamp(16px, 3.2svh, 24px);
+  }
+
+  .welcome .logo {
+    font-size: 23px;
+  }
+
+  .welcome h1,
+  .welcome h2 {
+    font-size: clamp(34px, 9.5vw, 58px);
+  }
+
+  .goals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .goal {
+    min-width: 0;
+    padding: 14px 12px;
+    font-size: clamp(16px, 4.7vw, 19px);
+  }
+
+  .goal small {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .lvl {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 8px;
+    line-height: 1.25;
+  }
+
+  .lvl:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .welcome-actions {
+    gap: 12px;
+  }
+
+  .welcome-actions .btn {
+    width: 100%;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .tiers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tier {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tier:last-child {
+    border-bottom: 0;
+  }
+
   .hero h1 {
     font-size: clamp(42px, 10vw, 62px);
   }
@@ -1819,26 +1893,6 @@ section {
 
 .gallery-card:nth-child(3n) {
   margin-top: -36px;
-}
-
-.gallery-card figcaption {
-  position: absolute;
-  z-index: 1;
-  left: 14px;
-  bottom: 12px;
-  color: #eceef0;
-  font-size: 14px;
-  font-weight: 700;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .7);
-}
-
-.gallery-card::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 90px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, .55));
-  pointer-events: none;
 }
 
 .gallery-card.s1 {
