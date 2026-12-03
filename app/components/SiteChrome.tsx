@@ -171,8 +171,8 @@ export function SiteFooter() {
           <p>Have a question? Get in touch.</p>
         </div>
         <div className="footer-contact-details">
-          <p><strong>Phone</strong><span>Phone number coming soon</span></p>
-          <p><strong>Email</strong><span>Email address coming soon</span></p>
+          <p><strong>Phone</strong><span></span>70777 72252</p>
+          <p><strong>Email</strong><span>revivefitnessclubjrg@gmail.com</span></p>
         </div>
       </div>
       <div className="fbar">
