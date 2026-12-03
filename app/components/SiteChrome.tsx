@@ -165,6 +165,16 @@ export function SiteHeader({ goalName, theme, onToggleTheme, onChangeGoal }: Sit
 export function SiteFooter() {
   return (
     <footer className="footer">
+      <div className="footer-contact">
+        <div>
+          <h2>Contact us</h2>
+          <p>Have a question? Get in touch.</p>
+        </div>
+        <div className="footer-contact-details">
+          <p><strong>Phone</strong><span>Phone number coming soon</span></p>
+          <p><strong>Email</strong><span>Email address coming soon</span></p>
+        </div>
+      </div>
       <div className="fbar">
         <div className="flinks"><a href="#">Terms</a><a href="#">Privacy</a></div>
         <div className="footer-right">

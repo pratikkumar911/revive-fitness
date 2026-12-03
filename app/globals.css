@@ -467,10 +467,23 @@ section {
   font-weight: 600;
 }
 
+.hero-stage {
+  --hero-nav-offset: 67px;
+  height: calc(100svh + 55vh - var(--hero-nav-offset));
+}
+
 .hero {
+  position: sticky;
+  top: var(--hero-nav-offset);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--hero-nav-offset));
   text-align: left;
-  padding: 84px 24px;
+  padding: clamp(36px, 8vh, 68px) 24px;
   background: radial-gradient(ellipse 60% 70% at 50% -15%, var(--hero-glow), transparent 70%), radial-gradient(ellipse 90% 60% at 50% 0, var(--hero-top) 0, var(--hero-base) 75%);
+  transform-origin: center top;
+  will-change: transform, border-radius;
 }
 
 .hero .wrap {
@@ -591,6 +604,12 @@ section {
   font-size: 13px;
   line-height: 1.45;
   text-align: left;
+}
+
+.hero .hero-chat-bubble {
+  margin: 0;
+  color: var(--chat-text);
+  font-size: 13px;
 }
 
 .hero-chat-message.outgoing .hero-chat-bubble {
@@ -1372,6 +1391,55 @@ section {
   overflow: hidden;
 }
 
+.footer-contact {
+  max-width: 1080px;
+  margin: 0 auto 34px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-contact h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.footer-contact > div:first-child p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.footer-contact-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.footer-contact-details p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-contact-details strong {
+  margin-right: 8px;
+  color: var(--text);
+}
+
+.footer-contact-link {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-contact-link:hover {
+  color: var(--signal-strong);
+}
+
 .fbar {
   max-width: 1080px;
   margin: 0 auto;
@@ -1468,6 +1536,10 @@ section {
 @media (max-width: 760px) {
   section {
     padding: 64px 20px;
+  }
+
+  .hero {
+    padding: 24px 20px;
   }
 
   .welcome {
@@ -1679,6 +1751,12 @@ section {
 
   .fbar {
     flex-wrap: wrap;
+  }
+
+  .footer-contact {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
   }
 
   .footer-right {
@@ -2010,9 +2088,17 @@ footer {
   :root {
     --nav-offset: 120px;
   }
+
+  .hero-stage {
+    --hero-nav-offset: var(--nav-offset);
+  }
 }
 
 @media (max-width: 760px) {
+  .hero-stage {
+    --hero-nav-offset: 65px;
+  }
+
   .contact-bottom {
     grid-template-columns: 1fr;
   }
@@ -2213,6 +2299,19 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-stage {
+    height: auto;
+  }
+
+  .hero {
+    position: relative;
+    top: auto;
+    min-height: calc(100svh - var(--hero-nav-offset));
+    transform: none !important;
+    border-radius: 0 !important;
+    will-change: auto;
+  }
+
   html {
     scroll-behavior: auto;
   }

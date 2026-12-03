@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import emailjs from "@emailjs/browser";
 import {
   ActivitiesSection,
   CoachesSection,
@@ -44,6 +45,9 @@ export default function ReviveSite() {
   const [activeTraining, setActiveTraining] = useState(0);
   const [activeActivity, setActiveActivity] = useState(0);
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const heroStageRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const trainingRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLElement>(null);
   const activitiesRef = useRef<HTMLElement>(null);
@@ -75,6 +79,19 @@ export default function ReviveSite() {
 
     const updateScrollEffects = () => {
       frame = 0;
+
+      const heroStage = heroStageRef.current;
+      const hero = heroRef.current;
+      if (heroStage && hero && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const scrollRange = Math.max(1, heroStage.offsetHeight - hero.offsetHeight);
+        const stickyTop = Number.parseFloat(window.getComputedStyle(hero).top) || 0;
+        const progress = Math.min(
+          1,
+          Math.max(0, (stickyTop - heroStage.getBoundingClientRect().top) / scrollRange),
+        );
+        hero.style.transform = `translate3d(0, ${-48 * progress}px, 0) scaleX(${1 - 0.1 * progress})`;
+        hero.style.borderRadius = `${32 * progress}px`;
+      }
 
       const training = trainingRef.current;
       const trainingProgress = trainingProgressRef.current;
@@ -179,20 +196,40 @@ export default function ReviveSite() {
     });
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus("The email service is not configured. Please try again later.");
+      return;
+    }
+
+    const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const phoneOrEmail = String(data.get("phone") ?? "").trim();
     const query = String(data.get("query") ?? "").trim();
-    const subject = encodeURIComponent(`Website query from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nPhone or email: ${phoneOrEmail}\n\nQuery:\n${query}`,
-    );
 
-    setStatus(`Thanks ${name}. Your email app is opening with the query ready to send.`);
-    window.location.href = `mailto:revivefitnessclubjrg@gmail.com?subject=${subject}&body=${body}`;
-    event.currentTarget.reset();
+    setIsSubmitting(true);
+    setStatus("Sending your query...");
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        { name, phone: phoneOrEmail, query },
+        { publicKey },
+      );
+      setStatus(`Thanks ${name}. Your query has been sent.`);
+      form.reset();
+    } catch (error) {
+      console.error("Failed to send the contact query with EmailJS.", error);
+      setStatus("We couldn't send your query. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -221,7 +258,7 @@ export default function ReviveSite() {
       />
 
       <main>
-        <HeroSection goal={goal} />
+        <HeroSection goal={goal} stageRef={heroStageRef} heroRef={heroRef} />
         <StatsSection />
         <TrainingSection
           activeTraining={activeTraining}
@@ -240,7 +277,7 @@ export default function ReviveSite() {
         <ReviewsSection />
         <MembershipSection suggestedTier={goal?.tier ?? null} />
         <CoachesSection />
-        <ContactSection status={status} onSubmit={submit} />
+        <ContactSection status={status} isSubmitting={isSubmitting} onSubmit={submit} />
       </main>
 
       <SiteFooter />

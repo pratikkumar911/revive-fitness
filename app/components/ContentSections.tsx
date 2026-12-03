@@ -191,7 +191,7 @@ export function CoachesSection() {
   );
 }
 
-export function ContactSection({ status, onSubmit }: { status: string; onSubmit: (event: FormEvent<HTMLFormElement>) => void }) {
+export function ContactSection({ status, isSubmitting, onSubmit }: { status: string; isSubmitting: boolean; onSubmit: (event: FormEvent<HTMLFormElement>) => void | Promise<void> }) {
   return (
     <section className="cta" id="trial">
       <div className="wrap" data-scroll-reveal>
@@ -205,7 +205,9 @@ export function ContactSection({ status, onSubmit }: { status: string; onSubmit:
               <input name="name" placeholder="Your name" aria-label="Your name" required />
               <input name="phone" placeholder="Phone or email" aria-label="Phone or email" required />
               <textarea name="query" placeholder="What would you like to know?" aria-label="Your query" rows={4} required />
-              <button className="btn" type="submit">Send query</button>
+              <button className="btn" type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Sending..." : "Send query"}
+              </button>
             </form>
             <div className="status" role="status">{status}</div>
           </div>
