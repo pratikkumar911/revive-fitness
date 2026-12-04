@@ -44,7 +44,6 @@ export default function TrainingSection({
             </div>
           ))}
         </div>
-        <span className="training-hint">Keep scrolling</span>
       </div>
     </section>
   );

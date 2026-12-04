@@ -202,7 +202,9 @@ section {
   inset: 0;
   z-index: 60;
   overflow-y: auto;
-  background: radial-gradient(ellipse at 85% 0%, var(--welcome-top) 0, var(--strong-bg) 62%);
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(57, 255, 20, .035), transparent 58%),
+    linear-gradient(135deg, var(--strong-bg), var(--welcome-top));
   color: var(--strong-text);
   padding: max(28px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
   transition: transform .7s cubic-bezier(.7, 0, .2, 1);
@@ -2208,10 +2210,6 @@ footer {
 
   .fpanel {
     padding: 20px;
-  }
-
-  .training-hint {
-    display: none;
   }
 
   .sched {
