@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import { GOALS, LEVELS, type GoalId } from "./site-data";
+import introPoster from "../../assets/gym-entry-strength-area.webp";
 
 export type ThemeMode = "day" | "night";
 
@@ -32,6 +33,101 @@ function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
       </svg>
       <span>{nextTheme === "day" ? "Day mode" : "Night mode"}</span>
     </button>
+  );
+}
+
+function IntroReel({ isActive }: { isActive: boolean }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [playbackError, setPlaybackError] = useState("");
+
+  useEffect(() => {
+    if (!isActive) videoRef.current?.pause();
+  }, [isActive]);
+
+  const togglePlayback = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      try {
+        await video.play();
+        setPlaybackError("");
+      } catch {
+        setPlaybackError("The intro video couldn’t be played. Please try again.");
+      }
+    } else {
+      video.pause();
+    }
+  };
+
+  return (
+    <aside className="welcome-reel" aria-label="Revive Fitness introduction">
+      <div className={`reel-frame${isPlaying ? " is-playing" : ""}`}>
+        <video
+          ref={videoRef}
+          className="reel-video"
+          src="/intro.mp4"
+          poster={introPoster.src}
+          preload="none"
+          playsInline
+          muted={isMuted}
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onEnded={() => setIsPlaying(false)}
+          onError={() => setPlaybackError("The intro video couldn’t be loaded. Please try again later.")}
+        >
+          Your browser does not support video playback.
+        </video>
+        <div className="reel-shade" aria-hidden="true" />
+        <div className="reel-topline">
+          <strong>REVIVE FITNESS</strong>
+          <span>INTRO</span>
+        </div>
+        <button
+          className="reel-play"
+          type="button"
+          aria-label={isPlaying ? "Pause intro video" : "Play intro video"}
+          onClick={togglePlayback}
+        >
+          {isPlaying ? (
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 5h4v14H7zm6 0h4v14h-4z" />
+            </svg>
+          ) : (
+            <>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="m8 5 12 7-12 7z" />
+              </svg>
+              <span>Tap to play</span>
+            </>
+          )}
+        </button>
+        <button
+          className="reel-volume"
+          type="button"
+          aria-label={isMuted ? "Unmute intro video" : "Mute intro video"}
+          aria-pressed={!isMuted}
+          onClick={() => setIsMuted((muted) => !muted)}
+        >
+          {isMuted ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13" />
+            </svg>
+          )}
+        </button>
+        <div className="reel-caption">
+          <strong>YOUR NEXT REP STARTS HERE</strong>
+          <span>Train at Revive Fitness</span>
+        </div>
+      </div>
+      <p className="reel-error" role="status">{playbackError}</p>
+    </aside>
   );
 }
 
@@ -72,28 +168,33 @@ export function WelcomeDialog({
       }}
     >
       <div className="welcome-in">
-        <div className="welcome-top">
-          <Logo />
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-        </div>
-        <h2>What are you here to do?</h2>
-        <p className="q">Pick one. We’ll build the site around it.</p>
-        <div className="goals">
-          {GOALS.map((item) => (
-            <button key={item.id} type="button" className={`goal ${goalId === item.id ? "on" : ""}`} aria-pressed={goalId === item.id} onClick={() => onGoalSelect(item.id)}>
-              {item.name}<small>{item.detail}</small>
-            </button>
-          ))}
-        </div>
-        <p className="q">Where are you starting from?</p>
-        <div className="levels">
-          {LEVELS.map((item, index) => (
-            <button key={item} type="button" className={`lvl ${level === index ? "on" : ""}`} aria-pressed={level === index} onClick={() => onLevelSelect(index)}>{item}</button>
-          ))}
-        </div>
-        <div className="welcome-actions">
-          <button className="btn" type="button" disabled={!goalId} onClick={onEnter}>Show me my gym</button>
-          <button className="skip" type="button" onClick={onEnter}>Just browse</button>
+        <div className="welcome-layout">
+          <div className="welcome-main">
+            <div className="welcome-top">
+              <Logo />
+              <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+            </div>
+            <h2>What are you here to do?</h2>
+            <p className="q">Pick one. We’ll build the site around it.</p>
+            <div className="goals">
+              {GOALS.map((item) => (
+                <button key={item.id} type="button" className={`goal ${goalId === item.id ? "on" : ""}`} aria-pressed={goalId === item.id} onClick={() => onGoalSelect(item.id)}>
+                  {item.name}<small>{item.detail}</small>
+                </button>
+              ))}
+            </div>
+            <p className="q">Where are you starting from?</p>
+            <div className="levels">
+              {LEVELS.map((item, index) => (
+                <button key={item} type="button" className={`lvl ${level === index ? "on" : ""}`} aria-pressed={level === index} onClick={() => onLevelSelect(index)}>{item}</button>
+              ))}
+            </div>
+            <div className="welcome-actions">
+              <button className="btn" type="button" disabled={!goalId} onClick={onEnter}>Show me my gym</button>
+              <button className="skip" type="button" onClick={onEnter}>Just browse</button>
+            </div>
+          </div>
+          <IntroReel isActive={stage === "open"} />
         </div>
       </div>
       <div className="liquid-intro" aria-hidden="true">

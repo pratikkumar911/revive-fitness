@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import overviewPoster from "../../assets/thumbnail.png";
 import type { Goal } from "./site-data";
 
 export default function HeroSection({
@@ -22,25 +23,17 @@ export default function HeroSection({
               <a className="btn ghost" href="#ways">Explore programs</a>
             </div>
           </div>
-          <div className="hero-chat" aria-label="Chat with a Revive coach">
-            <div className="hero-chat-header">
-              <span className="hero-chat-avatar" aria-hidden="true">R</span>
-              <span className="hero-chat-title"><b>Revive Coach</b><small>Revive Fitness Club</small></span>
-              <span className="hero-chat-actions" aria-hidden="true">⋮</span>
-            </div>
-            <div className="hero-chat-thread">
-              <div className="hero-chat-message outgoing">
-                <p className="hero-chat-bubble">I’m new to training. Where should I start?<time>11:04 AM</time></p>
-              </div>
-              <div className="hero-chat-message incoming">
-                <p className="hero-chat-bubble">We’ll meet you where you are, find a good starting point, and build from there.<time>11:05 AM</time></p>
-              </div>
-            </div>
-            <div className="hero-chat-compose" aria-hidden="true">
-              <span>Type a message</span>
-              <span className="hero-chat-send">↗</span>
-            </div>
-          </div>
+          <video
+            className="hero-video"
+            controls
+            preload="metadata"
+            playsInline
+            poster={overviewPoster.src}
+            aria-label="Revive Fitness overview video"
+          >
+            <source src="/overview.mp4" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
         </div>
       </section>
     </div>
