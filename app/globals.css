@@ -150,10 +150,16 @@ section {
   font-weight: 800;
   text-decoration: none;
   cursor: pointer;
+  transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease;
 }
 
-.btn:hover {
+.btn:not(:disabled):hover {
+  transform: translateY(-3px);
   box-shadow: 0 0 22px rgba(57, 255, 20, .45);
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0) scale(.98);
 }
 
 .btn.ghost {
@@ -366,6 +372,23 @@ section {
   font-weight: 800;
   font-size: 20px;
   line-height: 1.1;
+  transition: transform .22s ease, border-color .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+
+.goal:not(.on):hover {
+  transform: translateY(-4px);
+  border-color: var(--signal);
+  background: rgba(57, 255, 20, .06);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .14);
+}
+
+.goal.on:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(57, 255, 20, .12);
+}
+
+.goal:active {
+  transform: translateY(0) scale(.98);
 }
 
 .goal small {
@@ -394,6 +417,23 @@ section {
   border-radius: 99px;
   padding: 10px 20px;
   font-weight: 700;
+  transition: transform .22s ease, border-color .22s ease, background-color .22s ease, color .22s ease, box-shadow .22s ease;
+}
+
+.lvl:not(.on):hover {
+  transform: translateY(-2px);
+  border-color: var(--signal);
+  background: rgba(57, 255, 20, .06);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .12);
+}
+
+.lvl.on:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(57, 255, 20, .16);
+}
+
+.lvl:active {
+  transform: translateY(0) scale(.96);
 }
 
 .lvl.on {
@@ -415,7 +455,17 @@ section {
   color: var(--muted);
   text-decoration: underline;
   padding: 0;
-  cursor: pointer
+  cursor: pointer;
+  transition: color .22s ease, transform .22s ease;
+}
+
+.skip:hover {
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+.skip:active {
+  transform: translateY(0);
 }
 
 .btn:disabled {
@@ -2315,11 +2365,22 @@ footer {
   }
 
   .welcome,
+  .goal,
+  .lvl,
+  .btn,
+  .skip,
   .fname,
   .fpanel,
   .bgfx i {
     transition: none;
     animation: none;
+  }
+
+  .goal,
+  .lvl,
+  .btn,
+  .skip {
+    transform: none !important;
   }
 
   .review-row {
