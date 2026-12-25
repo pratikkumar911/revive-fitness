@@ -214,7 +214,7 @@ export function ContactSection({ status, isSubmitting, onSubmit }: { status: str
           <div className="location-map">
             <iframe
               title="Revive Fitness Club location"
-              src="https://www.google.com/maps?q=Revive%20Fitness%20Club&output=embed"
+              src="https://www.google.com/maps?q=21.8859885%2C84.0276896&z=17&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
